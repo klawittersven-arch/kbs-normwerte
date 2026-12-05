@@ -39,7 +39,7 @@ function connect() {
     onStatus: s => {
       netdot.dataset.s = s;
       if (s === 'offline' && net.stopped) {
-        if (net.stopped === 'no-room') show('noroom', `<div class="card"><h2>Raum nicht gefunden</h2><p>Zum Code <b>${esc(code)}</b> gibt es gerade kein Spiel. Ist die Lehrer-Seite am Beamer geöffnet? Scanne den QR-Code noch einmal.</p><button class="big-btn" id="btnRetry">Nochmal versuchen</button></div>`, () => { $('#btnRetry').onclick = () => location.reload(); });
+        if (net.stopped === 'no-room') show('noroom', `<div class="card"><h2>Raum nicht gefunden</h2><p>Zum Code <b>${esc(code)}</b> gibt es gerade kein Spiel. Ist die Lehrer-Seite am Beamer geöffnet? Scannen Sie den QR-Code noch einmal.</p><button class="big-btn" id="btnRetry">Nochmal versuchen</button></div>`, () => { $('#btnRetry').onclick = () => location.reload(); });
         else if (net.stopped === 'ended') spielEnde();
       }
     },
@@ -58,7 +58,7 @@ function onMessage(m) {
   switch (m.t) {
     case 'you': you = m; update(); break;
     case 'ended': spielEnde(); break;
-    case 'kicked': you = null; stopQuali(); stopFinal(); store('normwerte.name', null); show('kicked', '<div class="card"><h2>Abgemeldet</h2><p>Die Lehrkraft hat deinen Namen entfernt. Du kannst dich mit einem anderen Namen neu anmelden.</p><button class="big-btn" id="btnAgain">Neu anmelden</button></div>', () => { $('#btnAgain').onclick = () => location.reload(); }); break;
+    case 'kicked': you = null; stopQuali(); stopFinal(); store('normwerte.name', null); show('kicked', '<div class="card"><h2>Abgemeldet</h2><p>Die Lehrkraft hat Ihren Namen entfernt. Sie können sich mit einem anderen Namen neu anmelden.</p><button class="big-btn" id="btnAgain">Neu anmelden</button></div>', () => { $('#btnAgain').onclick = () => location.reload(); }); break;
     case 'adopt':   // dieses Handy übernimmt den vorhandenen Eintrag (gleicher Name, „Ja, das bin ich“)
       if (typeof m.pid === 'string' && /^[a-z0-9]{8,24}$/.test(m.pid)) { pid = m.pid; store('normwerte.pid', pid); if (netParams) netParams.pid = pid; }
       shown = '';
@@ -95,8 +95,8 @@ function update() {
 
 function waitCard(name) {
   return `<div class="card"><p class="eyebrow">Hallo ${esc(name)}!</p><h2>Gleich geht’s los</h2>
-    <p>Warte, bis die Lehrkraft das Qualifying startet. Du spielst es allein auf deinem Handy.</p><div class="waitdots"><i></i><i></i><i></i></div>
-    <p class="hint">Du siehst Messwerte wie auf Station: am Monitor, am Blutdruckgerät oder im Laborbefund. Entscheide jedes Mal: <b>zu niedrig</b>, <b>normal</b> oder <b>zu hoch</b>? Tippe auf einen Knopf oder wische über das Gerät. Nach ${LEBEN_QUALI} Fehlern ist Schluss.</p>
+    <p>Warten Sie, bis die Lehrkraft das Qualifying startet. Sie spielen es allein auf Ihrem Handy.</p><div class="waitdots"><i></i><i></i><i></i></div>
+    <p class="hint">Sie sehen Messwerte wie auf Station: am Monitor, am Blutdruckgerät oder im Laborbefund. Entscheiden Sie jedes Mal: <b>zu niedrig</b>, <b>normal</b> oder <b>zu hoch</b>? Tippen Sie auf einen Knopf oder wischen Sie über das Gerät. Nach ${LEBEN_QUALI} Fehlern ist Schluss.</p>
     <div class="wischdemo" aria-hidden="true"><span>◀ zu niedrig</span><span>▲ normal</span><span>zu hoch ▶</span></div>
     <button class="ghost-btn" id="btnLeave">Nicht ${esc(name)}? Namen ändern</button></div>`;
 }
@@ -110,14 +110,14 @@ function nameFrage(name) {
   const err = $('#joinErr'); if (err) err.hidden = true;
   const box = document.createElement('div');
   box.id = 'nameFrage'; box.className = 'namensfrage';
-  box.innerHTML = `<p><b>„${esc(name)}“ spielt schon mit.</b> Bist du das – zum Beispiel auf einem anderen Handy oder in einem anderen Browser?</p>
+  box.innerHTML = `<p><b>„${esc(name)}“ spielt schon mit.</b> Sind Sie das – zum Beispiel auf einem anderen Handy oder in einem anderen Browser?</p>
     <button type="button" class="big-btn" id="btnIchBins">Ja, das bin ich</button>
     <button type="button" class="ghost-btn" id="btnAndere">Nein, ich bin jemand anderes</button>`;
   form.insertBefore(box, form.querySelector('button[type="submit"]'));
   $('#btnIchBins').onclick = () => { box.remove(); send({ t: 'join', ...letzteEingabe, ask: true, confirm: true }); };
   $('#btnAndere').onclick = () => {
     box.remove();
-    if (err) { err.textContent = 'Dann ergänze bitte den ersten Buchstaben deines Nachnamens.'; err.hidden = false; }
+    if (err) { err.textContent = 'Dann ergänzen Sie bitte den ersten Buchstaben Ihres Nachnamens.'; err.hidden = false; }
     const i = $('#fInit'); if (i) i.focus();
   };
 }
@@ -127,7 +127,7 @@ function joinForm() {
   const last = store('normwerte.name') || {};
   show('join', `<div class="card">
     <h2>Mitspielen</h2>
-    <p>Gib deinen Vornamen und den ersten Buchstaben deines Nachnamens ein. Der Name erscheint am Beamer.</p>
+    <p>Geben Sie Ihren Vornamen und den ersten Buchstaben Ihres Nachnamens ein. Der Name erscheint am Beamer.</p>
     <form id="joinForm" class="settings" autocomplete="off">
       <div class="row">
         <div class="field grow"><label for="fFirst">Vorname</label><input id="fFirst" maxlength="16" required value="${esc(last.first || '')}" autocapitalize="words" enterkeyhint="next"></div>
@@ -217,8 +217,8 @@ function qualiErgebnis() {
       <div class="bigstat"><b>${r}</b><span>von ${n} richtig</span></div>
       ${rank}
     </div>
-    ${falsch.length ? `<div class="card"><h3>Das solltest du dir noch einmal ansehen:</h3>${aufloesungsListe(falsch.filter(([i]) => items[i]).map(([i, a]) => [items[i], a]))}</div>` : ''}
-    <div class="card"><p>Die Besten kommen ins Finale am Beamer. Lass diese Seite offen. Im Finale kannst du auf dem Handy mitraten.</p></div>`);
+    ${falsch.length ? `<div class="card"><h3>Das sollten Sie sich noch einmal ansehen:</h3>${aufloesungsListe(falsch.filter(([i]) => items[i]).map(([i, a]) => [items[i], a]))}</div>` : ''}
+    <div class="card"><p>Die Besten kommen ins Finale am Beamer. Lassen Sie diese Seite offen. Im Finale können Sie auf dem Handy mitraten.</p></div>`);
 }
 
 function afterQuali() {
@@ -226,9 +226,9 @@ function afterQuali() {
   const r = me.q ? me.q.r : 0;
   show('after:' + r + ':' + me.rank + ':' + chosen, `<div class="card ${chosen ? 'good' : ''}">
       <p class="eyebrow">Qualifying beendet</p>
-      <h2>${chosen ? 'Du bist im Finale! 🎉' : 'Gleich kommt das Finale'}</h2>
+      <h2>${chosen ? 'Sie sind im Finale! 🎉' : 'Gleich kommt das Finale'}</h2>
       <div class="bigstat"><b>${r}</b><span>richtig · Platz ${me.rank || '–'} von ${me.of}</span></div>
-      <p>${chosen ? 'Lass diese Seite offen. Im Finale erscheint der Wert nur am Beamer. Du antwortest hier auf dem Handy.' : 'Das Finale läuft am Beamer. Du kannst hier auf dem Handy mitraten. Das zählt nicht fürs Finale, aber du siehst, wie viele du richtig hast.'}</p>
+      <p>${chosen ? 'Lassen Sie diese Seite offen. Im Finale erscheint der Wert nur am Beamer. Sie antworten hier auf dem Handy.' : 'Das Finale läuft am Beamer. Sie können hier auf dem Handy mitraten. Das zählt nicht fürs Finale, aber Sie sehen, wie viele Sie richtig haben.'}</p>
     </div>`);
 }
 
@@ -273,7 +273,7 @@ function final() {
 function kopf(f) {
   const me = f.me, sd = f.round >= SUDDEN_DEATH_AB;
   const klein = sd ? 'Sudden Death' : f.slot >= 0 && me && me.alive ? 'Finale' : 'Mitraten';
-  const text = F && F.offen ? 'Schau zum Beamer!' : F && F.tipp ? 'Antwort abgegeben' : '';
+  const text = F && F.offen ? 'Schauen Sie zum Beamer!' : F && F.tipp ? 'Antwort abgegeben' : '';
   status(`Wert ${f.round}<small>${klein}</small>`, text, F && F.offen ? 'beamer' : 'frage');
   if (f.slot >= 0 && me && me.alive) herzen(me.leben, f.leben);
   else { const z = you.me && you.me.z; $('#sLeben').innerHTML = `<span class="mitraten">${z ? z.r + '/' + z.n : '0/0'} ✓</span>`; }
@@ -289,8 +289,8 @@ function neueRunde(f) {
   if (serverNow() < f.startAt) {
     if (f.first) {
       feedback(null);
-      zeigeHinweis(`<div class="gross">Gleich geht’s los!</div><p>Der Wert erscheint <b>am Beamer</b>. Du antwortest hier.</p>`);
-      for (let s = 3; s >= 1; s--) later(() => countdown(s, 'Schau zum Beamer!'), f.startAt - s * 1000);
+      zeigeHinweis(`<div class="gross">Gleich geht’s los!</div><p>Der Wert erscheint <b>am Beamer</b>. Sie antworten hier.</p>`);
+      for (let s = 3; s >= 1; s--) later(() => countdown(s, 'Schauen Sie zum Beamer!'), f.startAt - s * 1000);
     }
   }
   later(() => {
@@ -302,7 +302,7 @@ function neueRunde(f) {
   later(() => {
     if (!F || F.round !== f.round || !F.offen) return;
     F.offen = false; antwort.eingabe(false); zeitbalken(null);
-    zeigeHinweis('<div class="gross">⏱ Zeit um!</div><p>Schau zum Beamer: Gleich kommt die Auflösung.</p>');
+    zeigeHinweis('<div class="gross">⏱ Zeit um!</div><p>Schauen Sie zum Beamer: Gleich kommt die Auflösung.</p>');
     kopf(you.final);
   }, f.deadline);
 }
@@ -337,7 +337,7 @@ function finalAntwort(a) {
 }
 function zeigeGetippt(a) {
   antwort.markiere(a, 'gewaehlt');
-  zeigeHinweis(`<div class="meins">Deine Antwort: ${KAT_ZEICHEN[a]} ${KAT_TEXT[a]}</div><p>Schau zum Beamer: Gleich kommt die Auflösung.</p>`);
+  zeigeHinweis(`<div class="meins">Ihre Antwort: ${KAT_ZEICHEN[a]} ${KAT_TEXT[a]}</div><p>Schauen Sie zum Beamer: Gleich kommt die Auflösung.</p>`);
 }
 
 // Ergebnis des letzten Werts (bleibt stehen, bis der nächste Wert kommt)
@@ -351,7 +351,7 @@ function letzterWert(f) {
   else { kopfzeile = '✗ Leider falsch'; art = 'bad'; }
   let extra = '';
   if (finalist && me) {
-    if (!me.alive) extra = `<div class="placebox">Du bist raus: Platz ${me.place}</div><p class="hint">Rate trotzdem weiter mit!</p>`;
+    if (!me.alive) extra = `<div class="placebox">Sie sind raus: Platz ${me.place}</div><p class="hint">Raten Sie trotzdem weiter mit!</p>`;
     else if (!mein || !mein.ok) extra = `<p class="hint">Ein Leben weniger. Noch ${me.leben === 1 ? '1 Leben' : me.leben + ' Leben'}.</p>`;
   } else if (you.me && you.me.z) extra = `<p class="hint">Mitraten: ${you.me.z.r} von ${you.me.z.n} richtig</p>`;
   feedback(`<div class="fb-lang"><h3>${kopfzeile}</h3>${aufloesung(L.item, mein ? mein.a : finalist ? 'zeit' : undefined)}${extra}</div>`, art);
@@ -366,17 +366,17 @@ function finalEnde(f) {
   const z = you.me && you.me.z;
   show('podium:' + f.nr + ':' + (z ? z.r + '/' + z.n : ''), `<div class="card ${win ? 'good' : ''}">
       <p class="eyebrow">Finale${f.revanche ? ' · Revanche' : ''}</p>
-      <h2>${win ? '🏆 Du hast gewonnen!' : me ? `Platz ${me.place} 🎉` : `🏆 ${esc(places[0] ? places[0].n : '')} gewinnt!`}</h2>
+      <h2>${win ? '🏆 Sie haben gewonnen!' : me ? `Platz ${me.place} 🎉` : `🏆 ${esc(places[0] ? places[0].n : '')} gewinnt!`}</h2>
       ${me ? `<div class="bigstat"><b>${me.r}</b><span>richtig im Finale</span></div>` : ''}
       <ol class="aufl-liste" style="list-style:none;padding:0;margin:0">${places.map(x => `<li class="punkte"><span><b>${x.p}.</b> ${esc(x.n)}</span><span>${richtigText(x.r)}</span></li>`).join('')}</ol>
-      ${z ? `<p>Beim Mitraten hattest du <b>${z.r} von ${z.n}</b> richtig.</p>` : ''}
+      ${z ? `<p>Beim Mitraten hatten Sie <b>${z.r} von ${z.n}</b> richtig.</p>` : ''}
     </div>
     ${f.verlauf ? `<div class="card"><h3>Alle Werte aus dem Finale zum Nachlesen</h3>${aufloesungsListe(f.verlauf.map(it => [it, undefined]))}</div>` : ''}`);
 }
 
 // ---------------------------------------------------------------- Start
 if (!code) {
-  show('nocode', `<div class="card"><h2>Code eingeben</h2><p>Scanne den QR-Code am Beamer oder gib den Code ein, der dort oben rechts steht.</p>
+  show('nocode', `<div class="card"><h2>Code eingeben</h2><p>Scannen Sie den QR-Code am Beamer oder geben Sie den Code ein, der dort oben rechts steht.</p>
     <form id="codeForm" class="settings"><div class="field"><label for="fCode">Code</label><input id="fCode" maxlength="5" autocapitalize="characters" required></div><button class="big-btn">Weiter</button></form></div>`, () => {
     $('#codeForm').onsubmit = e => { e.preventDefault(); const c = $('#fCode').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length === 5) location.search = '?c=' + c; };
   });

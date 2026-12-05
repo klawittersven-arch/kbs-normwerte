@@ -20,7 +20,7 @@ Ton.an = false;
 
 const rkey = () => opt.werte + ':' + opt.stufe;
 const ids = () => WERTE.filter(p => opt.werte === 'alle' || p.gruppe === opt.werte).map(p => p.id);
-const rekordText = () => { const r = rekorde[rkey()]; return r ? `Dein Rekord mit diesen Einstellungen: <b>${richtigText(r)}</b>` : `${QUALI_WERTE} Werte, 3 Leben. Wie viele schaffst du?`; };
+const rekordText = () => { const r = rekorde[rkey()]; return r ? `Ihr Rekord mit diesen Einstellungen: <b>${richtigText(r)}</b>` : `${QUALI_WERTE} Werte, 3 Leben. Wie viele schaffen Sie?`; };
 
 const antwort = erstelleAntwort({ knoepfe: $('#antworten'), flaeche: $('#wertfeld'), ziel: $('#wertkarte'), tasten: true, onAntwort: a => spiel && spiel.antwort(a) });
 $('#btnStop').onclick = () => { if (spiel) spiel.stop(); spiel = null; countdown(null); feedback(null); menu(); };
@@ -35,7 +35,7 @@ function menu() {
   panel.innerHTML = `
     <div class="card">
       <h2>Normal oder nicht?</h2>
-      <p>Du siehst Messwerte wie auf Station: am Monitor, am Blutdruckgerät oder im Laborbefund. Entscheide: <b>zu niedrig</b>, <b>normal</b> oder <b>zu hoch</b>? Tippe auf einen Knopf oder wische über das Gerät.</p>
+      <p>Sie sehen Messwerte wie auf Station: am Monitor, am Blutdruckgerät oder im Laborbefund. Entscheiden Sie: <b>zu niedrig</b>, <b>normal</b> oder <b>zu hoch</b>? Tippen Sie auf einen Knopf oder wischen Sie über das Gerät.</p>
       <div class="wischdemo" aria-hidden="true"><span>◀ zu niedrig</span><span>▲ normal</span><span>zu hoch ▶</span></div>
       <div class="settings">
         <div><div class="lbl">Werte</div>${seg('werte', Object.entries(WAHL), opt.werte)}</div>
@@ -86,7 +86,7 @@ function ende(r, items) {
     <div class="card ${neu ? 'good' : r.why === 'fertig' ? 'good' : 'bad'}">
       <h2>${neu && r.r > 0 ? 'Neuer Rekord! 🎉' : r.why === 'fertig' ? 'Alle Werte geschafft! 🎉' : '3 Fehler – Spiel vorbei'}</h2>
       <div class="bigstat"><b>${r.r}</b><span>von ${r.n} richtig${!neu && alt ? ` · Rekord: ${alt}` : ''}</span></div>
-      ${fehler.length ? `<h3>Das solltest du dir noch einmal ansehen:</h3>${aufloesungsListe(fehler)}` : '<p>Kein einziger Fehler. Stark!</p>'}
+      ${fehler.length ? `<h3>Das sollten Sie sich noch einmal ansehen:</h3>${aufloesungsListe(fehler)}` : '<p>Kein einziger Fehler. Stark!</p>'}
       <button class="big-btn" id="btnAgain">Nochmal</button>
       <button class="ghost-btn" id="btnMenu">Einstellungen</button>
       <button class="ghost-btn" id="btnListe">Normwerte ansehen</button>

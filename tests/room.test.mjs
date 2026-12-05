@@ -274,7 +274,7 @@ test('Computergegner antwortet auch, wenn die Meldung vom Beamer fehlt (Zeit um)
   assert.equal(g.last.ant[0].a, 'zeit');
 });
 
-test('Vorname reicht; gleicher Name → „Bist du das?“, „Ja“ übernimmt den Eintrag', async () => {
+test('Vorname reicht; gleicher Name → „Sind Sie das?“, „Ja“ übernimmt den Eintrag', async () => {
   const R = makeRoom();
   const T = R.conn();
   await R.logic.open(T, { code: 'ABCDE', role: 'teacher', key: 'k'.repeat(20) });

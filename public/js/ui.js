@@ -72,7 +72,7 @@ export function aufloesung(item, antwort, opts = {}) {
   const p = wert(item.id); if (!p) return '';
   const fb = fachbegriff(p, item.kat);
   const du = antwort === undefined ? '' : antwort === item.kat ? '' :
-    `<div class="du">${opts.wer ? esc(opts.wer) : 'Deine Antwort'}: <b>${antwort && antwort !== 'zeit' ? KAT_ZEICHEN[antwort] + ' ' + KAT_TEXT[antwort] : 'keine (Zeit um)'}</b></div>`;
+    `<div class="du">${opts.wer ? esc(opts.wer) : 'Ihre Antwort'}: <b>${antwort && antwort !== 'zeit' ? KAT_ZEICHEN[antwort] + ' ' + KAT_TEXT[antwort] : 'keine (Zeit um)'}</b></div>`;
   return `<div class="aufl kat-${item.kat}${opts.klein ? ' klein' : ''}">
     <div class="aw"><span class="wt">${esc(wertText(item, p))}</span> <span class="ist">ist</span> <b class="kat">${KAT_ZEICHEN[item.kat]} ${KAT_TEXT[item.kat]}</b></div>
     <div class="nb">${p.normalFrau && item.sex ? `Normal bei ${item.sex === 'w' ? 'Frauen' : 'Männern'}: ${esc(normalText(p, item.sex).replace(/^(Frauen|Männer): /, ''))}` : `Normal: ${esc(normalText(p, item.sex))}`}${fb ? ` · <b>${esc(fb)}</b>` : ''}</div>${du}${opts.extra || ''}

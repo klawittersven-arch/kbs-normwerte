@@ -164,7 +164,7 @@ try {
   await T.waitForSelector('#slots select');
   await sleep(300);
   await T.screenshot({ path: path.join(OUT, '08-beamer-finale-auswahl.png') });
-  await phones.Lena.p.waitForSelector('text=Du bist im Finale');
+  await phones.Lena.p.waitForSelector('text=Sie sind im Finale');
   await T.keyboard.press('Enter');
   await T.waitForSelector('#fGeraet');
   const fin = ['Lena', 'Tom', 'Max', 'Aylin'];
@@ -213,7 +213,7 @@ try {
   if (!places[0].startsWith('1. Lena') || !places[1].startsWith('2. Tom') || !places[2].startsWith('3. Max') || !places[3].startsWith('4. Aylin')) throw new Error('Plätze falsch');
   const pub = await T.textContent('.pubbest');
   if (!pub.includes('Sara P.') || !pub.includes('4 von 5')) throw new Error('Publikum falsch: ' + pub);
-  await phones.Lena.p.waitForSelector('text=Du hast gewonnen', { timeout: 10000 });
+  await phones.Lena.p.waitForSelector('text=Sie haben gewonnen', { timeout: 10000 });
   await phones.Lena.p.screenshot({ path: path.join(OUT, '16-handy-sieg.png'), fullPage: true });
   await phones.Sara.p.waitForSelector('text=gewinnt', { timeout: 10000 });
   await phones.Sara.p.screenshot({ path: path.join(OUT, '17-handy-zuschauer-ende.png'), fullPage: true });
@@ -364,7 +364,7 @@ try {
   const p4 = await T.$$eval('.places li', els => els.map(e => e.textContent.trim()));
   log('Allein gegen den Computer (leicht):', runden, 'Werte, Plätze', p4.join(' | '));
   if (!p4[0].startsWith('1. Nora W.') || !p4[1].includes('Computer (leicht)')) throw new Error('Plätze (gegen Computer) falsch');
-  await S.waitForSelector('text=Du hast gewonnen', { timeout: 10000 });
+  await S.waitForSelector('text=Sie haben gewonnen', { timeout: 10000 });
   await S.screenshot({ path: path.join(OUT, '26-handy-sieg-gegen-computer.png'), fullPage: true });
   if (await U.evaluate(() => window.__audio)) throw new Error('Übungsseite hat Ton gestartet');
   log('Handys und Übungsseite stumm ✓');

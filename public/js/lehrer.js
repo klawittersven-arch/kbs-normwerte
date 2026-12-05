@@ -237,7 +237,7 @@ function lobby() {
   const ps = room.players;
   $('#nameCount').textContent = ps.length ? `Angemeldet: ${ps.length}` : 'Angemeldet';
   $('#names').innerHTML = ps.length ? ps.map(p => `<span class="name ${p.online ? '' : 'off'} ${bekannt.has(p.pid) ? '' : 'neu'}">${esc(p.name)}<button class="x" data-pid="${esc(p.pid)}" title="${esc(p.name)} entfernen" aria-label="${esc(p.name)} entfernen">×</button></span>`).join('')
-    : '<p class="empty">Noch niemand da. Scannt den QR-Code und gebt euren Namen ein.</p>';
+    : '<p class="empty">Noch niemand da. Bitte den QR-Code scannen und den Namen eingeben.</p>';
   ps.forEach(p => bekannt.add(p.pid));
   $('#names').querySelectorAll('.x').forEach(b => { b.onclick = () => send({ t: 'kick', pid: b.dataset.pid }); });
   $('#btnStart').disabled = !ps.length;

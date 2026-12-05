@@ -30,7 +30,8 @@ const falscheAntwort = kat => KATEGORIEN.find(k => k !== kat);
 test('Namen werden geprüft und vereinheitlicht', () => {
   assert.equal(cleanName('lena', 'k'), 'Lena K.');
   assert.equal(cleanName('', 'k'), null);
-  assert.equal(cleanName('Lena', ''), null);
+  assert.equal(cleanName('Lena', ''), 'Lena');   // Vorname reicht
+  assert.equal(cleanName('L', ''), null);
   assert.equal(cleanName('<b>', 'k'), null);
 });
 
@@ -271,4 +272,29 @@ test('Computergegner antwortet auch, wenn die Meldung vom Beamer fehlt (Zeit um)
   assert.equal(g.round, 2);
   assert.notEqual(g.last.ant[1].a, 'zeit', 'Computer hat geantwortet');
   assert.equal(g.last.ant[0].a, 'zeit');
+});
+
+test('Vorname reicht; gleicher Name → „Bist du das?“, „Ja“ übernimmt den Eintrag', async () => {
+  const R = makeRoom();
+  const T = R.conn();
+  await R.logic.open(T, { code: 'ABCDE', role: 'teacher', key: 'k'.repeat(20) });
+  const handy = async (pid) => { const c = R.conn(); await R.logic.open(c, { code: 'ABCDE', role: 'player', pid }); return c; };
+  const a = await handy('handyaaaa1');
+  await R.msg(a, { t: 'join', first: 'Lena', initial: '', ask: true });
+  assert.equal(R.last(a, 'you').me.name, 'Lena', 'nur Vorname');
+  const b = await handy('handybbbb2');
+  await R.msg(b, { t: 'join', first: 'lena', initial: '', ask: true });
+  assert.equal(R.last(b, 'error').why, 'name-taken', 'gleicher Vorname → Rückfrage');
+  assert.equal(R.last(b, 'error').name, 'Lena');
+  await R.msg(b, { t: 'join', first: 'lena', initial: 'm', ask: true });
+  assert.equal(R.last(b, 'you').me.name, 'Lena M.', '„Nein“ + Anfangsbuchstabe → eigener Eintrag');
+  const c = await handy('handycccc3');
+  await R.msg(c, { t: 'join', first: 'Lena', initial: '', ask: true, confirm: true });
+  assert.equal(R.last(c, 'adopt').pid, 'handyaaaa1', '„Ja“ → Kennung des vorhandenen Eintrags');
+  assert.equal(R.last(c, 'you').me.name, 'Lena');
+  assert.equal(c.meta.pid, 'handyaaaa1', 'weitere Nachrichten zählen für Lena');
+  assert.equal(R.last(T, 'room').players.length, 2, 'Beamer: Lena nur einmal');
+  const d = await handy('handydddd4');
+  await R.msg(d, { t: 'join', first: 'Lena', initial: '' });
+  assert.equal(R.last(d, 'you').me.name, 'Lena 2', 'ältere Handy-Seite ohne Rückfrage: wie bisher');
 });

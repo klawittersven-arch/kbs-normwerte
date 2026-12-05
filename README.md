@@ -38,7 +38,7 @@ Genauso wie bei KBS Simon says, KBS-Kart und Tetris:
 ## Ablauf im Unterricht
 
 1. **Lehrer-Link am Laptop öffnen**, Beamer und Lautsprecher an, **F** für Vollbild. Oben rechts steht der Code der Sitzung.
-2. **Anmeldung:** Die SuS scannen den QR-Code und geben ihren Vornamen und den ersten Buchstaben des Nachnamens ein (z. B. „Lena K.“). Die Namen erscheinen am Beamer. Mit **×** entfernst du unpassende Namen.
+2. **Anmeldung:** Die SuS scannen den QR-Code und geben ihren Vornamen und den ersten Buchstaben des Nachnamens ein (z. B. „Lena K.“). Die Namen erscheinen am Beamer. Mit **×** entfernst du unpassende Namen. Der Vorname reicht; gibt es ihn schon, fragt das Handy „Bist du das?“ – **Ja** übernimmt den vorhandenen Eintrag samt Stand (z. B. anderes Handy oder anderer Browser), **Nein** bittet um den Anfangsbuchstaben. So steht niemand doppelt am Beamer.
 3. **Einstellungen** (unter den Namen, bleiben gespeichert):
    - **Werte:** in drei Gruppen: **Vitalzeichen**, **Laborwerte** und **Notfall & Kinder**. Voreingestellt sind nur die sechs Vitalzeichen (HF, RR, SpO₂, AF, Temp., BZ). Mit den kleinen Knöpfen wählst du einzelne Werte an oder ab, z. B. nur HF, RR und SpO₂ für eine Einführungsstunde. Mit **alle** und **keine** neben jeder Gruppe wählst du die ganze Gruppe auf einmal.
    - **Zusatzoptionen** (gestrichelte Knöpfe) kommen nur vor, wenn du sie anklickst bzw. „alle“ wählst, nicht über „Vitalzeichen“, „Laborwerte“ oder „Beides“. Das sind BMI, SpO₂ bei COPD, Urinmenge, die Laborwerte aus dem 2./3. AJ und die ganze Gruppe „Notfall & Kinder“.
@@ -144,7 +144,7 @@ Die Übungsseite zeigt unter **Normwerte ansehen** immer die aktuelle Liste aus 
 
 ## Datenschutz
 
-- **Gespeichert wird nur:** Vorname mit Anfangsbuchstabe des Nachnamens und die Spielergebnisse. Keine Konten, keine E-Mail-Adressen, keine Cookies, keine Werbung, kein Tracking.
+- **Gespeichert wird nur:** Vorname (ggf. mit Anfangsbuchstabe des Nachnamens) und die Spielergebnisse. Keine Konten, keine E-Mail-Adressen, keine Cookies, keine Werbung, kein Tracking.
 - Die Daten liegen im Klassenraum-Speicher bei Cloudflare und werden **6 Stunden nach der letzten Änderung automatisch gelöscht**. Sofort löschen: **Sitzung → Sitzung beenden und Daten jetzt löschen**.
 - Im Browser der Handys speichert die Seite eine zufällige Geräte-Kennung und den zuletzt eingegebenen Namen. Die Übungsseite speichert nur die eigenen Rekorde im Browser.
 - Schriften, Grafiken und Programmbibliotheken liegen im Projekt selbst. Die Seiten laden nichts von Google oder anderen Drittanbietern nach.
